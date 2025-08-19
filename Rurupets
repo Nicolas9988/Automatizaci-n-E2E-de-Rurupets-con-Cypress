@@ -1,0 +1,801 @@
+describe('Prueba E2E en Rurupets',()=>{
+describe('Validando pagina inicial de Rurupets',()=>{
+    it('Validando pagina, Header: Titulo, logo, color del logo, links, probando funcion ::hover en links, color de fondo',()=>{
+    
+    cy.visit('http://127.0.0.1:5500/index.html')//Valida la pagina inicial 
+
+    cy.title().should('eq','Rurupets - Peluquería Canina')//Valida el titulo de la pagina inicial 
+
+    cy.contains('Rurupets').should('exist').and('be.visible')//Valida que exista el logo de pagina inicial 
+
+    cy.get('.logo').then(($el) => {
+    const ColorLogo = getComputedStyle($el[0]).getPropertyValue('--primary-color').trim()//Valida el color del logo pagina inicial 
+    expect(ColorLogo).to.eq('#5C6BC0')
+
+    cy.contains('Acerca de Nosotros').should('exist').and('be.visible')//Valida que exista el link acerca de nosotros de la pagina inicial 
+
+    cy.contains('Servicios de Peluquería').should('exist').and('be.visible')//Valida que exista el link servicio de peluqueria de la pagina inicial
+
+    cy.contains('Catálogo').should('exist').and('be.visible')//Valida que exista el link Catalogo de la pagina inicial 
+
+    cy.contains('Contáctame').should('exist').and('be.visible')//Valida que exista el link contactame de la pagina inicial 
+
+    cy.get('.nav-list').trigger('mouseover')//Valida la funcion ::hover en los links de pagina inicial 
+
+    cy.get('header').then(($Ni) => {
+    const HeaderColorFondo = getComputedStyle($Ni[0]).getPropertyValue('--white').trim(); //Valida el color de fonde del <header>
+    expect(HeaderColorFondo).to.eq('#ffffff')
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    it('Validando Main(.Hero):Encabezado, color de letra de encabezado, color de fondo, parrafo, color de letra del parrafo, Boton, texto del boton, color de texto del boton, color del fondo del boton, probando funcion ::hover del boton',()=>{
+    
+    cy.visit('http://127.0.0.1:5500/index.html')
+
+    cy.contains('Cuidado y Estilo para Tu Mejor Amigo').should('exist').and('be.visible')//Valida el encabezado de la pagina inicial 
+
+    cy.get('.hero').then(($le)=>{
+    const ColorLetra = getComputedStyle($le[0]).getPropertyValue('--white').trim()//Valida el color de la letra del encabezado de la pagina inicial 
+    expect(ColorLetra).to.eq('#ffffff')
+
+    cy.get('.hero').then(($lu) =>{
+    const MainColorFondo = getComputedStyle($lu[0]).getPropertyValue('background').trim()//Validando color de fondo de pagina inicial 
+    expect(MainColorFondo).to.include('rgba(0, 0, 0, 0.5')//cuando tiene un fondo se usa include
+
+    cy.contains('En Rurupets, tu mascota recibirá el mejor trato, con servicios de peluquería y productos de calidad.').should('exist').and('be.visible')//Validando el parrafo de pagina inicial 
+
+    cy.get('.hero').then(($lo)=>{
+    const ColorLetraParrafo = getComputedStyle($lo[0]).getPropertyValue('--white').trim()//Valida el color del texto de parrafo de la pagina inicial 
+    expect(ColorLetraParrafo).to.eq('#ffffff')
+
+    cy.get('.btn').eq(0).should('exist').and('be.visible')//Valida que exista el boton agenda una cita de la pagina inicial 
+
+    cy.contains('¡Agenda una cita!').should('exist').and('be.visible')//Validando texto de boton agenda una cita de paginia inicial
+
+    cy.get('.btn').then(($to) => {
+    const BtnColorTexto = getComputedStyle($to[0]).getPropertyValue('--text-color').trim()//Valida el color del texto del boton agenda una cita de la pagina inicial 
+    expect(BtnColorTexto).to.eq('#333')
+
+    cy.get('.btn').then(($po) => {
+    const BtnColorFondo = getComputedStyle($po[0]).getPropertyValue('--accent-color').trim()//Valida el color de fondo del boton de la pagina inicial 
+    expect(BtnColorFondo).to.eq('#FFD54F')
+
+    cy.get('.btn').eq(0).trigger('mouseover')//Valida funcion hover de la pagina inicial
+
+    cy.contains('¡Agenda una cita!').click()//Validando redireccion de boton agenda una cita
+    cy.url().should('include','contact.html')
+})
+})        
+})
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando main(.homepage container-intro):encabezado, color de letra de encabezado, parrafo, color de letra de parrafo, boton, texto del boton, color del boton, color de letra del boton, probando funcion ::hover del boton',()=>{
+    
+    cy.visit('http://127.0.0.1:5500/index.html')
+
+    cy.contains('Nuestra Pasión: El Bienestar de Tu Mascota').should('exist').and('be.visible')//Valida el encabezado(2) de la pagina inicial
+
+    cy.get('.btn.secondary-btn').then(($we)=>{
+    const ColorDeEncabezadoDos = getComputedStyle($we[0]).getPropertyValue('--primary-color').trim()//Valida color de texto de encabezado(2) de la pagina inicial
+    expect(ColorDeEncabezadoDos).to.eq('#5C6BC0')
+
+    cy.contains('Descubre por qué somos la elección preferida de los dueños de mascotas en Villa Centenario. Ofrecemos una experiencia única de cuidado y cariño.').should('exist').and('be.visible')//Valida el parrafo(2) de la pagina inicial
+
+    cy.get('.btn.secondary-btn').then(($we)=>{
+    const ColorDeParrafoDos = getComputedStyle($we[0]).getPropertyValue('--light-text-color').trim()//Valida color de texto de parrafo(2) de la pagina inicial
+    expect(ColorDeParrafoDos).to.eq('#666')
+
+    cy.get('.container.homepage-intro').then(($yu)=>{// si ejemplo hay una clase 'container homepage-intro' para que no halla un error en el se pone asi 'container.homepage-intro'
+    const ColorFondoMainDos = getComputedStyle($yu[0]).getPropertyValue('--background-color').trim()//Valida el color de fondo(2) de la pagina inicial 
+    expect(ColorFondoMainDos).to.eq('#f4f7f6')
+    
+    cy.get('.btn').eq(1).should('exist').and('be.visible')//Valida el boton(2) de la pagina inicial 
+
+    cy.contains('Conócenos Más').should('exist').and('be.visible')//Valida el texto del boton(2) de la pagina inicial  
+
+    cy.get('.btn.secondary-btn').then(($ui)=>{
+    const ColorDeBotonDos = getComputedStyle($ui[0]).getPropertyValue('--accent-color').trim()//Valida color de fondo de boton(2) de la pagina inicial 
+    expect(ColorDeBotonDos).to.eq('#FFD54F')
+
+    cy.get('.btn.secondary-btn').then(($op)=>{
+    const ColorDeTextoBotonDos = getComputedStyle($op[0]).getPropertyValue('--white').trim()//valida el color del texto del boton(2) de la pagina inicial 
+    expect(ColorDeTextoBotonDos).to.eq('#ffffff')
+
+    cy.get('.btn.secondary-btn').trigger('mouseover')//Valida la funcion ::hover en boton(2) conocenos mas de la pagina inicial 
+
+    cy.contains('Conócenos Más').click() //Validando redireccion de boton conocenos mas 
+    cy.url().should('include','about.html')
+})
+})
+})
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+     it('Validando footer:Color de fondo, textos del footer y color del los textos del footer',()=>{ 
+    cy.visit('http://127.0.0.1:5500/index.html')
+
+    cy.get('footer').then(($Fo)=>{
+    const ColorDeFooter = getComputedStyle($Fo[0]).getPropertyValue('--primary-color').trim()//Validando color de fondo de footer de la pagina inicial
+    expect(ColorDeFooter).to.eq('#5C6BC0')
+    })
+
+    cy.get('footer').should('include.text', '© 2025 Rurupets - Peluquería Canina')//Validando texto de footer derechos reservados de la pagina inicial
+
+    cy.get('footer').should('contain.text','Dirección: Calle Falsa 123')//Validando texto de footer direccion de la pagina inicial 
+
+    cy.get('footer').should('contain.text','Teléfono: +54 11 5555-1234')//Validando texto de footer telefono y email de la pagina inicial 
+
+    cy.get('p').then(($de)=>{
+    const ColorDeDerechos = getComputedStyle($de[0]).getPropertyValue('--white').trim()//Validando color del texto de la pagina inicial 
+    expect(ColorDeDerechos).to.eq('#ffffff')
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando scroll de la pagina web', () => {
+    cy.visit('http://127.0.0.1:5500/index.html')//Valida el scroll hacia el pie de pagina de la pagina inicial 
+    cy.scrollTo('bottom')
+    cy.get('footer').should('be.visible')
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('Validando pagina de acerca de nosotros',()=>{
+    it('Validando pagina.Header: Titulo,logo,links, funcion ::hover en link, color de fondo',()=>{
+
+    cy.visit('http://127.0.0.1:5500/index.html')
+    cy.contains('Acerca de Nosotros').click()//Validando pagina acerca de nosotros
+    cy.url().should('include','about.html')
+
+
+    cy.title().should('eq','Acerca de Nosotros - Rurupets')//Validando titulo de pagina acerca de nosotros
+
+    cy.contains('Rurupets').should('exist').and('be.visible')//Valida que exista el logo de pagina acerca de nosotros
+
+    cy.get('.logo').then(($el) => {
+    const ColorLogo = getComputedStyle($el[0]).getPropertyValue('--primary-color').trim()//Valida el color del logo de pagina acerca de nosotros
+    expect(ColorLogo).to.eq('#5C6BC0')
+    
+    cy.contains('Acerca de Nosotros').should('exist').and('be.visible')//Valida que exista el link acerca de nosotros en pagina acerca de nosotros
+
+    cy.contains('Servicios de Peluquería').should('exist').and('be.visible')//Valida que exista el link servicio de peluqueria en pagina acerca de nosotros
+
+    cy.contains('Catálogo').should('exist').and('be.visible')//Valida que exista el link Catalogo en pagina acerca de nosotros
+
+    cy.contains('Contáctame').should('exist').and('be.visible')//Valida que exista el link contactame en pagina acerca de nosotros
+
+    cy.get('.nav-list').trigger('mouseover')//Valida la funcion ::hover en los links en pagina acerca de nosotros
+
+    cy.get('header').then(($Ni) => {
+    const HeaderColorFondo = getComputedStyle($Ni[0]).getPropertyValue('--white').trim(); //Valida el color de fonde del <header> de pagina acerca de nosotros
+    expect(HeaderColorFondo).to.eq('#ffffff')
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Valiando main(.container page-section):Encabezado, color del texto de encabezado, color de fondo, parrafo, color del texto de parrafo, imagen',()=>{
+    cy.visit('http://127.0.0.1:5500/about.html')
+
+    cy.get('h2').invoke('text').should('include', 'Acerca de Nosotros')//Validando encabezado de pagina acerca de nosotros
+
+    cy.get('h2').then(($xx)=>{
+    const ColorDeEnAcercaDeNosotros = getComputedStyle($xx[0]).getPropertyValue('--primary-color').trim()//Validando color de letra de encabezado en pagina acerca de nosotros 
+    expect(ColorDeEnAcercaDeNosotros).to.eq('#5C6BC0')
+    })
+
+    cy.get('#about-us').then(($wz)=>{
+    const ColorDeFondoAcercaDeNosotros = getComputedStyle($wz[0]).getPropertyValue('--white').trim()//Validando color de fondo de la pagina acerca de nosotros
+    expect(ColorDeFondoAcercaDeNosotros).to.eq('#ffffff')
+    })
+
+    cy.get('p').eq(0).should('exist')
+    cy.get('p').eq(1).should('exist')//Validando parrafo de la pagina acerca de nosotros
+    cy.get('p').eq(2).should('exist')
+    
+    cy.get('p').then(($zz)=>{
+    const ColorDePAcercaDeNosotros = getComputedStyle($zz[0]).getPropertyValue('--text-color').trim()//Validando el color del parrafo de la pagina acerca de nosotros
+    expect(ColorDePAcercaDeNosotros).to.eq('#333')
+    })
+
+    cy.get('img[alt="Perro siendo arreglado"]').should('exist').and('be.visible')//Validando imagen de la pagina acerca de nosotros
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+     it('Validando footer:Color de fondo, textos del footer y color del los textos del footer',()=>{ 
+    cy.visit('http://127.0.0.1:5500/index.html')
+
+    cy.get('footer').then(($Fo)=>{
+    const ColorDeFooter = getComputedStyle($Fo[0]).getPropertyValue('--primary-color').trim()//Validando color de fondo de footer
+    expect(ColorDeFooter).to.eq('#5C6BC0')
+    })
+
+    cy.get('footer').should('include.text', '© 2025 Rurupets - Peluquería Canina')//Validando texto de footer derechos reservados
+
+    cy.get('footer').should('contain.text','Dirección: Calle Falsa 123')//Validando texto de footer direccion
+
+    cy.get('footer').should('contain.text','Teléfono: +54 11 5555-1234')//Validando texto de footer telefono y email
+
+    cy.get('p').then(($de)=>{
+    const ColorDeDerechos = getComputedStyle($de[0]).getPropertyValue('--white').trim()//Validando color del texto
+    expect(ColorDeDerechos).to.eq('#ffffff')
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando scroll de la pagina acerca de nosotros',()=>{
+    cy.visit('http://127.0.0.1:5500/about.html')
+    cy.scrollTo('bottom')
+    cy.get('footer').should('be.visible')
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('Validando pagina servicio de peluqueria',()=>{
+    it('Validando pagina.Header: Titulo,logo,links, funcion ::hover en link, color de fondo',()=>{
+
+    cy.visit('http://127.0.0.1:5500/index.html')
+    cy.contains('Servicios de Peluquería').click()//Validando pagina servicio de peluqueria
+    cy.url().should('include','services.html')
+
+
+    cy.title().should('eq','Servicios - Rurupets')//Validando titulo de servicio de peluqueria
+
+    cy.contains('Rurupets').should('exist').and('be.visible')//Valida que exista el logo de servicio de peluqueria
+
+    cy.get('.logo').then(($el) => {
+    const ColorLogo = getComputedStyle($el[0]).getPropertyValue('--primary-color').trim()//Valida el color del logo de servicio de peluqueria
+    expect(ColorLogo).to.eq('#5C6BC0')
+    
+    cy.contains('Acerca de Nosotros').should('exist').and('be.visible')//Valida que exista el link acerca de nosotros en servicio de peluqueria
+
+    cy.contains('Servicios de Peluquería').should('exist').and('be.visible')//Valida que exista el link servicio de peluqueria en pagina servicio de peluqueria
+
+    cy.contains('Catálogo').should('exist').and('be.visible')//Valida que exista el link Catalogo en pagina servicio de peluqueria
+
+    cy.contains('Contáctame').should('exist').and('be.visible')//Valida que exista el link contactame en pagina servicio de peluqueria
+
+    cy.get('.nav-list').trigger('mouseover')//Valida la funcion ::hover en los links en pagina servicio de peluqueria
+
+    cy.get('header').then(($Ni) => {
+    const HeaderColorFondo = getComputedStyle($Ni[0]).getPropertyValue('--white').trim(); //Valida el color de fonde del <header> de pagina servicio de peluqueria
+    expect(HeaderColorFondo).to.eq('#ffffff')
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando main(servicios): encabezado, color de letra de encabezado, color de fondo,color de fondo item (1,2,3,4), icono de item (1,2,3,4), encabezado item (1,2,3,4), color de texto de encabezado item (1,2,3,4), parrafo de item (1,2,3,4), color de la letra del parrafo item (1,2,3,4), movimiento item (1,2,3,4) ',()=>{
+
+    cy.visit('http://127.0.0.1:5500/services.html')
+
+    cy.get('h2').invoke('text').should('include','Servicios de Peluquería')//Validando encabezado de la pagina servicio de peluqueria
+
+    cy.get('#services').then(($vv)=>{
+    const ColorDeFondoServicio = getComputedStyle($vv[0]).getPropertyValue('--primary-color').trim()//Validando color de letra de encabezado de servicio de peluqueria
+    expect(ColorDeFondoServicio).to.eq('#5C6BC0')
+    })
+
+    cy.get('#services').then(($yy)=>{
+    const ColorDeFondoServices = getComputedStyle($yy[0]).getPropertyValue('--white').trim()//Color de fondo de servicio de peluqueria
+    expect(ColorDeFondoServices).to.eq('#ffffff')    
+    })
+
+    cy.get('.service-item').then(($rr)=>{
+    const ColorDeItem1 = getComputedStyle($rr[0]).getPropertyValue('--white').trim()//Validando color de fondo item 1 de servicio de peluqueria
+    expect(ColorDeItem1).to.eq('#ffffff')
+    })
+
+    cy.get('.fas.fa-cut').should('exist').and('be.visible')//Validando icono item 1 de servicio de peluqueria
+
+    cy.get('h3').invoke('text').should('include','Corte de Pelo Profesional') //Validando encabezado de item 1 de servicio de peluqueria 
+
+    cy.get('.service-item').then(($ii)=>{
+    const ColorDeItem1letra = getComputedStyle($ii[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado item 1 de servicio de peluqueria
+    expect(ColorDeItem1letra).to.eq('#8C9EFF')
+    })
+
+    cy.contains('Diversos estilos y cortes adaptados a la raza y preferencias de tu mascota. Incluye baño y secado.').should('exist').and('be.visible')//Validando parrafo de item 1 de servicio de peluqueria
+
+    cy.get('.service-item').then(($opu)=>{
+    const ColorDeItem1letraParrafo = getComputedStyle($opu[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra de parrafo item 1 de servicio de peluqueria
+    expect(ColorDeItem1letraParrafo).to.eq('#666')
+    })
+
+    cy.get('.fas.fa-cut').trigger('mouseover')//Valida movimiento de item 1 de servicio de peluqueria
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('.service-item').then(($rr)=>{
+    const ColorDeItem2 = getComputedStyle($rr[0]).getPropertyValue('--white').trim()//Validando color de fondo item 2 de servicio de peluqueria
+    expect(ColorDeItem2).to.eq('#ffffff')
+    })
+
+    cy.get('.fas.fa-bath').should('exist').and('be.visible')//Valida item 2 de pagina de servicio de peluqueria
+
+    cy.get('h3').invoke('text').should('include','Baño y Cepillado')//Validando encabezado de item 2 de pagina de servicio de peluqueria
+
+    cy.get('.service-item').then(($ii)=>{
+    const ColorDeItem1letra = getComputedStyle($ii[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado item 2 de servicio de peluqueria
+    expect(ColorDeItem1letra).to.eq('#8C9EFF')
+    })
+
+    cy.get('p').eq(1).should('include.text','Baño con champú especializado, acondicionador, secado y cepillado para un pelaje brillante y sin nudos.')//Validando parrafo de item 2 de servicio de peluqueria
+
+    cy.get('.service-item').then(($opu)=>{
+    const ColorDeItem2letraParrafo = getComputedStyle($opu[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra de parrafo item 2 de servicio de peluqueria
+    expect(ColorDeItem2letraParrafo).to.eq('#666')
+    })
+
+    cy.get('.fas.fa-bath').trigger('mouseover')//Validando movimiento de item 2 de servicio de peluqueria
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('.service-item').then(($rr)=>{
+    const ColorDeItem3 = getComputedStyle($rr[0]).getPropertyValue('--white').trim()//Validando color de fondo item 3 de servicio de peluqueria
+    expect(ColorDeItem3).to.eq('#ffffff')
+    })
+
+    cy.contains('Corte de Uñas').should('exist').and('be.visible')//Validando encabezado item 3 de servicio de peluqueria
+
+    cy.get('.service-item').then(($ii)=>{
+    const ColorDeItem3letra = getComputedStyle($ii[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado item 3 de servicio de peluqueria
+    expect(ColorDeItem3letra).to.eq('#8C9EFF')
+    })
+
+    cy.get('p').eq(2).should('include.text','Mantenimiento de uñas para evitar molestias y problemas al caminar. Crucial para la salud podal.')//Validando parrafo de item 3 de servicio de peluqueria
+
+    cy.get('.service-item').then(($opu)=>{
+    const ColorDeItem3letraParrafo = getComputedStyle($opu[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra de parrafo item 3 de servicio de peluqueria
+    expect(ColorDeItem3letraParrafo).to.eq('#666')
+    })
+
+    cy.get('.fas.fa-paw').trigger('mouseover')//Validando movimiento de item 3 de servicio de peluqueria 
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('.service-item').then(($rr)=>{
+    const ColorDeItem4 = getComputedStyle($rr[0]).getPropertyValue('--white').trim()//Validando color de fondo item 4 de servicio de peluqueria
+    expect(ColorDeItem4).to.eq('#ffffff')
+    })
+
+    cy.contains('Limpieza Dental Básica').should('exist').and('be.visible')//Validando encabezado de item 4 de servicio de peluqueria
+
+    cy.get('.service-item').then(($ii)=>{
+    const ColorDeItem4letra = getComputedStyle($ii[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado item 4 de servicio de peluqueria
+    expect(ColorDeItem4letra).to.eq('#8C9EFF')
+    })
+
+    cy.get('p').eq(3).should('include.text','Cepillado dental para ayudar a mantener una buena higiene bucal y prevenir el mal aliento.')//Validando parrafo de item 4 de servicio de peluqueria
+
+    cy.get('.service-item').then(($opu)=>{
+    const ColorDeItem4letraParrafo = getComputedStyle($opu[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra de parrafo item 4 de servicio de peluqueria
+    expect(ColorDeItem4letraParrafo).to.eq('#666')
+    })
+
+    cy.get('.fas.fa-tooth').trigger('mouseover')//Validando movimiento de item 4 de servicio de peluqueria 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('.service-item').then(($rr)=>{
+    const ColorDeItem4 = getComputedStyle($rr[0]).getPropertyValue('--white').trim()//Validando color de fondo item 4 de servicio de peluqueria
+    expect(ColorDeItem4).to.eq('#ffffff')
+    })
+
+    cy.contains('Limpieza de Oídos y Ojos').should('exist').and('be.visible')//Validando encabezado de item 5 de servicio de peluqueria
+
+    cy.get('.service-item').then(($ii)=>{
+    const ColorDeItem5letra = getComputedStyle($ii[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado item 5 de servicio de peluqueria
+    expect(ColorDeItem5letra).to.eq('#8C9EFF')
+    })
+
+    cy.get('p').eq(4).should('include.text','Cuidado delicado para prevenir infecciones y mantener la higiene en estas zonas sensibles.')//Validando parrafo de item 5 de servicio de peluqueria
+
+    cy.get('.service-item').then(($opu)=>{
+    const ColorDeItem5letraParrafo = getComputedStyle($opu[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra de parrafo item 5 de servicio de peluqueria
+    expect(ColorDeItem5letraParrafo).to.eq('#666')
+    })
+
+    cy.get('.fas.fa-eye').trigger('mouseover')//Validando movimiento de item 5 de servicio de peluqueria 
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('.service-item').then(($rr)=>{
+    const ColorDeItem6 = getComputedStyle($rr[0]).getPropertyValue('--white').trim()//Validando color de fondo item 6 de servicio de peluqueria
+    expect(ColorDeItem6).to.eq('#ffffff')
+    })
+
+    cy.contains('Tratamientos Especiales').should('exist').and('be.visible')//Validando encabezado de item 6 de servicio de peluqueria
+
+    cy.get('.service-item').then(($ii)=>{
+    const ColorDeItem6letra = getComputedStyle($ii[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado item 6 de servicio de peluqueria
+    expect(ColorDeItem6letra).to.eq('#8C9EFF')
+    })
+
+    cy.get('p').eq(5).should('include.text','Mascarillas hidratantes, tratamientos antiparasitarios y para pieles sensibles. Consulta disponibilidad.')//Validando parrafo de item 6 de servicio de peluqueria
+
+    cy.get('.service-item').then(($opu)=>{
+    const ColorDeItem6letraParrafo = getComputedStyle($opu[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra de parrafo item 6 de servicio de peluqueria
+    expect(ColorDeItem6letraParrafo).to.eq('#666')
+    })
+
+    cy.get('.fas.fa-spa').trigger('mouseover')//Validando movimiento de item 6 de servicio de peluqueria 
+})
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   
+    it('Validando footer:Color de fondo, textos del footer y color del los textos del footer',()=>{ 
+    cy.visit('http://127.0.0.1:5500/services.html')
+
+    cy.get('footer').then(($Fo)=>{
+    const ColorDeFooter = getComputedStyle($Fo[0]).getPropertyValue('--primary-color').trim()//Validando color de fondo de footer
+    expect(ColorDeFooter).to.eq('#5C6BC0')
+    })
+
+    cy.get('footer').should('include.text', '© 2025 Rurupets - Peluquería Canina')//Validando texto de footer derechos reservados
+
+    cy.get('footer').should('contain.text','Dirección: Calle Falsa 123')//Validando texto de footer direccion
+
+    cy.get('footer').should('contain.text','Teléfono: +54 11 5555-1234')//Validando texto de footer telefono y email
+
+    cy.get('p').then(($de)=>{
+    const ColorDeDerechos = getComputedStyle($de[0]).getPropertyValue('--white').trim()//Validando color del texto
+    expect(ColorDeDerechos).to.eq('#ffffff')
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando scroll de la pagina servicio de peluqueria',()=>{
+    cy.visit('http://127.0.0.1:5500/services.html')
+    cy.scrollTo('bottom')
+    cy.get('footer').should('be.visible')
+
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('Validando pagina catalogo',()=>{
+    it('Validando pagina catalogo, Header:Validando pagina.Header: Titulo,logo,links, funcion ::hover en link, color de fondo ',()=>{
+
+    cy.visit('http://127.0.0.1:5500/index.html')
+    cy.contains('Catálogo').click()//Validando pagina catalogo
+    cy.url().should('include','catalogue.html')
+
+
+    cy.title().should('eq','Catálogo - Rurupets')//Validando titulo de catalogo
+
+    cy.contains('Rurupets').should('exist').and('be.visible')//Valida que exista el logo de catalogo
+
+    cy.get('.logo').then(($el) => {
+    const ColorLogo = getComputedStyle($el[0]).getPropertyValue('--primary-color').trim()//Valida el color del logo de catalogo
+    expect(ColorLogo).to.eq('#5C6BC0')
+    
+    cy.contains('Acerca de Nosotros').should('exist').and('be.visible')//Valida que exista el link acerca de nosotros en catalogo
+
+    cy.contains('Servicios de Peluquería').should('exist').and('be.visible')//Valida que exista el link servicio de peluqueria en pagina catalogo
+
+    cy.contains('Catálogo').should('exist').and('be.visible')//Valida que exista el link Catalogo en pagina catalogo
+
+    cy.contains('Contáctame').should('exist').and('be.visible')//Valida que exista el link contactame en pagina catalogo
+
+    cy.get('.nav-list').trigger('mouseover')//Valida la funcion ::hover en los links en pagina catalogo
+
+    cy.get('header').then(($Ni) => {
+    const HeaderColorFondo = getComputedStyle($Ni[0]).getPropertyValue('--white').trim(); //Valida el color de fonde del <header> de pagina catalogoa
+    expect(HeaderColorFondo).to.eq('#ffffff')
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   it('Validando main(servicios): encabezado, color de letra de encabezado, color de fondo',()=>{
+
+    cy.visit('http://127.0.0.1:5500/catalogue.html')
+
+    cy.get('#catalogue').should('include.text','Nuestro Catálogo de Productos')//Validando encabezado de la pagina catalogo
+
+    cy.get('h2').then(($44)=>{
+    const ColorDeLetraCatalogo = getComputedStyle($44[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra del encabezado de la pagina contacto
+    expect(ColorDeLetraCatalogo).to.eq('#8C9EFF')
+    })
+
+    cy.get('main').then(($55)=>{
+    const ColorDeFondoCata = getComputedStyle($55[0]).getPropertyValue('--white').trim()//Validando color de fondo de catalogo
+    expect(ColorDeFondoCata).to.eq('#ffffff')
+    })
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('img[src="https://via.placeholder.com/300x200/FFD54F/333333?text=Champú+Premium"]').should('exist').and('be.visible')//Validando imagen del item champu hidratante premium de la pagina catalogo
+
+    cy.contains('Champú Hidratante Premium').should('exist').and('be.visible')//Validando encabezado de item champu hidratante premium de la pagina catalogo
+
+    cy.get('.product-card').then(($44)=>{
+    const ColorDeLetraCatalogo = getComputedStyle($44[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra del encabezado de item champu hidratante premium de la pagina catalogo
+    expect(ColorDeLetraCatalogo).to.eq('#8C9EFF')
+    })
+
+    cy.get('.product-card').should('include.text','Fórmula suave con ingredientes naturales para un pelaje brillante y piel sana.')//Validando parrafo del item champu hidratante premium de la pagina contacto
+
+    cy.get('.product-card').then(($46)=>{
+    const ColorDeParraCatalogo = getComputedStyle($46[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra del encabezado de item champu hidratante premium de la pagina catalogo
+    expect(ColorDeParraCatalogo).to.eq('#666')
+    })
+
+    cy.contains('$25.00').should('exist').and('be.visible')// validando precio del item champu hidratante premium de la pagina contacto
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('img[src="https://via.placeholder.com/300x200/8C9EFF/333333?text=Cepillo+Deslanador"]').should('exist').and('be.visible')//Validando imagen del item Cepillo Deslanador Ergonómico de la pagina catalogo
+
+    cy.contains('Cepillo Deslanador Ergonómico').should('exist').and('be.visible')//Validando encabezado de item Cepillo Deslanador Ergonómico de la pagina catalogo
+
+    cy.get('.product-card').then(($43)=>{
+    const ColorDeLetraCatalogo = getComputedStyle($43[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra del encabezado de item Cepillo Deslanador Ergonómico de la pagina catalogo
+    expect(ColorDeLetraCatalogo).to.eq('#8C9EFF')
+    })
+
+    cy.get('.product-card').should('include.text','Elimina el pelo suelto y reduce el desprendimiento hasta en un 90%.')//Validando parrafo del item Cepillo Deslanador Ergonómico de la pagina contacto
+
+    cy.get('.product-card').then(($47)=>{
+    const ColorDeParraCatalogo = getComputedStyle($47[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra del encabezado de item Cepillo Deslanador Ergonómico de la pagina catalogo
+    expect(ColorDeParraCatalogo).to.eq('#666')
+    })
+
+    cy.contains('$18.50').should('exist').and('be.visible')// validando precio del item Cepillo Deslanador Ergonómico de la pagina contacto
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('img[src="https://via.placeholder.com/300x200/5C6BC0/FFFFFF?text=Juguete+Interactivo"]').should('exist').and('be.visible')//Validando imagen del item Juguete Interactivo "Masticable Duradero" de la pagina catalogo
+
+    cy.contains('Juguete Interactivo "Masticable Duradero"').should('exist').and('be.visible')//Validando encabezado de item Juguete Interactivo "Masticable Duradero" de la pagina catalogo
+
+    cy.get('.product-card').then(($43)=>{
+    const ColorDeLetraCatalogo = getComputedStyle($43[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra del encabezado de item Juguete Interactivo "Masticable Duradero" de la pagina catalogo
+    expect(ColorDeLetraCatalogo).to.eq('#8C9EFF')
+    })
+
+    cy.get('.product-card').should('include.text','Ideal para perros de todas las razas, fomenta el juego y ayuda a la higiene dental.')//Validando parrafo del item Juguete Interactivo "Masticable Duradero" de la pagina contacto
+
+    cy.get('.product-card').then(($47)=>{
+    const ColorDeParraCatalogo = getComputedStyle($47[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra del encabezado de item Juguete Interactivo "Masticable Duradero" de la pagina catalogo
+    expect(ColorDeParraCatalogo).to.eq('#666')
+    })
+
+    cy.contains('$15.00').should('exist').and('be.visible')// validando precio del item Juguete Interactivo "Masticable Duradero" de la pagina contacto
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    cy.get('img[src="https://via.placeholder.com/300x200/5C6BC0/FFFFFF?text=Collar+Ajustable"]').should('exist').and('be.visible')//Validando imagen del item Collar Ajustable de Confort de la pagina catalogo
+
+    cy.contains('Collar Ajustable de Confort').should('exist').and('be.visible')//Validando encabezado de item Collar Ajustable de Confort de la pagina catalogo
+
+    cy.get('.product-card').then(($43)=>{
+    const ColorDeLetraCatalogo = getComputedStyle($43[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra del encabezado de item Collar Ajustable de Confort de la pagina catalogo
+    expect(ColorDeLetraCatalogo).to.eq('#8C9EFF')
+    })
+
+    cy.get('.product-card').should('include.text','Ideal para perros de todas las razas, fomenta el juego y ayuda a la higiene dental.')//Validando parrafo del item Collar Ajustable de Confort de la pagina contacto
+
+    cy.get('.product-card').then(($47)=>{
+    const ColorDeParraCatalogo = getComputedStyle($47[0]).getPropertyValue('--light-text-color').trim()//Validando color de letra del encabezado de item Collar Ajustable de Confort de la pagina catalogo
+    expect(ColorDeParraCatalogo).to.eq('#666')
+    })
+
+    cy.contains('$12.00').should('exist').and('be.visible')// validando precio del item Collar Ajustable de Confort de la pagina contacto
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando footer:Color de fondo, textos del footer y color del los textos del footer',()=>{ 
+    cy.visit('http://127.0.0.1:5500/catalogue.html')
+
+    cy.get('footer').then(($Fo)=>{
+    const ColorDeFooter = getComputedStyle($Fo[0]).getPropertyValue('--primary-color').trim()//Validando color de fondo de footer de la pagina catalogo
+    expect(ColorDeFooter).to.eq('#5C6BC0')
+    })
+
+    cy.get('footer').should('include.text', '© 2025 Rurupets - Peluquería Canina')//Validando texto de footer derechos reservados de la pagina catalogo
+
+    cy.get('footer').should('contain.text','Dirección: Calle Falsa 123')//Validando texto de footer direccion de la pagina catalogo
+
+    cy.get('footer').should('contain.text','Teléfono: +54 11 5555-1234')//Validando texto de footer telefono y email de la pagina catalogo
+
+    cy.get('p').then(($de)=>{
+    const ColorDeDerechos = getComputedStyle($de[0]).getPropertyValue('--white').trim()//Validando color del texto de la pagina catalogo
+    expect(ColorDeDerechos).to.eq('#ffffff')
+    })
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando scroll de la pagina catalogo',()=>{
+    cy.visit('http://127.0.0.1:5500/catalogue.html')//Validando scroll de la pagina catalogo
+    cy.scrollTo('bottom')
+    cy.get('footer').should('be.visible')
+    })
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    describe('Validando pagina contactame',()=>{
+    it('Validando pagina.Header: Titulo,logo,links, funcion ::hover en link, color de fondo',()=>{
+
+    cy.visit('http://127.0.0.1:5500/index.html')
+    cy.contains('Contáctame').click()//Validando pagina contactame
+    cy.url().should('include','contact.html')
+
+
+    cy.title().should('eq','Contacto - Rurupets')//Validando titulo de contactame
+
+    cy.contains('Rurupets').should('exist').and('be.visible')//Valida que exista el logo de contactame
+
+    cy.get('.logo').then(($el) => {
+    const ColorLogo = getComputedStyle($el[0]).getPropertyValue('--primary-color').trim()//Valida el color del logo de contactame 
+    expect(ColorLogo).to.eq('#5C6BC0')
+    
+    cy.contains('Acerca de Nosotros').should('exist').and('be.visible')//Valida que exista el link acerca de nosotros en contactame
+
+    cy.contains('Servicios de Peluquería').should('exist').and('be.visible')//Valida que exista el link servicio de peluqueria en pagina contactame
+
+    cy.contains('Catálogo').should('exist').and('be.visible')//Valida que exista el link Catalogo en pagina contactame
+
+    cy.contains('Contáctame').should('exist').and('be.visible')//Valida que exista el link contactame en pagina cotactame
+
+    cy.get('.nav-list').trigger('mouseover')//Valida la funcion ::hover en los links en pagina contactame
+
+    cy.get('header').then(($Ni) => {
+    const HeaderColorFondo = getComputedStyle($Ni[0]).getPropertyValue('--white').trim(); //Valida el color de fonde del <header> de pagina contactame
+    expect(HeaderColorFondo).to.eq('#ffffff')
+})
+})
+})
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando main: encabezado, color de letra de encabezado, color de fondo de pagina, parrafo, color de letra de parrafo, formulario',()=>{
+
+    cy.visit('http://127.0.0.1:5500/contact.html')
+
+    cy.get('h2').should('have.text', 'Contáctame')//Validando encabezado de la pagina contactame
+
+    cy.get('#contact').then(($77)=>{
+    const ColorDeLetraEncabezadoCont = getComputedStyle($77[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de encabezado pagina contactame
+    expect(ColorDeLetraEncabezadoCont).to.eq('#8C9EFF')
+    })
+
+    cy.get('.container.page-section').then(($56)=>{
+    const ColorDeFondoMainPaginaContac = getComputedStyle($56[0]).getPropertyValue('--white').trim()//Validando color de fondo de pagina contactame 
+    expect(ColorDeFondoMainPaginaContac).to.eq('#ffffff')
+    })
+    
+    cy.get('.contact-form').invoke('text').should('include','¿Tienes alguna pregunta o quieres agendar una cita? ¡Envíanos un mensaje!')//Validando parrafo de la pagina contactame
+
+    cy.get('p').then(($89)=>{
+    const ColorDeParrafoContac = getComputedStyle($89[0]).getPropertyValue('--text-color').trim()//Validando color de parrafo pagina contactame
+    expect(ColorDeParrafoContac).to.eq('#333')
+    })
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('label[for="name"]').should('have.text','Nombre Completo')//Validando label nombre completo de pagina contactame
+
+    cy.get('label').then(($79)=>{
+    const Colordeletra = getComputedStyle($79[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de nombre completo de pagina contactame
+    expect(Colordeletra).to.eq('#8C9EFF')
+    })
+
+    cy.get('input[type="text"]').should('exist').and('be.visible')//Validando input text en pagina contactame 
+
+    cy.get('input[type="text"]').eq(0).type('Nicolas Alberto')
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('label[for="email"').should('have.text','Correo Electrónico')// validando label email de pagina contactame 
+    
+    cy.get('label').then(($71)=>{
+    const Colordeletra = getComputedStyle($71[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de email de pagina contactame
+    expect(Colordeletra).to.eq('#8C9EFF')
+    })
+
+    cy.get('input[type="email"').should('exist').and('be.visible')//Validando input email de pagina contactame
+
+    cy.get('input[type="email"').eq(0).type('Nicolas9520133@gmail.com')
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('label[for="phone"').should('have.text','Número de Teléfono (Opcional)')// validando label numero de telefono de pagina contactame 
+    
+    cy.get('label').then(($70)=>{
+    const Colordeletra = getComputedStyle($70[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de numero de telefono de pagina contactame
+    expect(Colordeletra).to.eq('#8C9EFF')
+    })
+
+    cy.get('input[type="tel"').should('exist').and('be.visible')//Validando input numero de telefono de pagina contactame
+
+    cy.get('input[type="tel"').eq(0).type('11 6814-5671')//Autocompletar
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('label[for="pet-name"').should('have.text','Nombre de tu Mascota')// validando label nombre de tu mascota de pagina contactame 
+    
+    cy.get('label').then(($780)=>{
+    const Colordeletra = getComputedStyle($780[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de nombre de tu mascota de pagina contactame
+    expect(Colordeletra).to.eq('#8C9EFF')
+    })
+
+    cy.get('input[type="text"').should('exist').and('be.visible')//Validando input nombre de tu mascota de pagina contactame
+
+    cy.get('input[type="text"').eq(1).type('Petete')//Autocompletar
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('label[for="message"').should('have.text','Tu Mensaje')// validando label Tu Mensaje de pagina contactame 
+    
+    cy.get('label').then(($7801)=>{
+    const Colordeletra = getComputedStyle($7801[0]).getPropertyValue('--secondary-color').trim()//Validando color de letra de Tu Mensaje de pagina contactame
+    expect(Colordeletra).to.eq('#8C9EFF')
+    })
+
+    cy.get('textarea[id="message"').should('exist').and('be.visible')//Validando input Tu Mensaje de pagina contactame
+
+    cy.get('textarea[id="message"').eq(0).type('Hola, buenas tardes. Quisiera reservar un turno para mi mascota')//Autocompletar    
+
+    cy.get('button[type="submit"').should('exist').and('be.visible')//Validando boton Enviar Mensaje de la pagina contactame
+
+    cy.contains('Enviar Mensaje').should('exist').and('be.visible')//Validando texto de boton Enviar Mensaje 
+
+    cy.get('button').then(($701)=>{
+    const Colordeletra = getComputedStyle($701[0]).getPropertyValue('--white').trim()//Validando color de letra de Enviar Mensaje de pagina contactame
+    expect(Colordeletra).to.eq('#ffffff')
+    })
+
+    cy.get('button').then(($702)=>{
+    const ColordefondoBoton = getComputedStyle($702[0]).getPropertyValue('--primary-color').trim()//Validando color de fondo boton de pagina contactame
+    expect(ColordefondoBoton).to.eq('#5C6BC0')
+    })
+
+    cy.get('button').trigger('mouseover')//Validando funcion hover del boton de la pagina contactame   
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////  
+    cy.get('h3').should('have.text','También puedes encontrarnos en:')//Validando encabezado de la pagina contactame
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////    
+    cy.get('strong').eq(0).should('exist').and('be.visible')//Validando palabra direccion de la pagina contactame
+
+    cy.get('p').should('include.text','Calle Falsa 123, Villa Centenario, Buenos Aires')//Validando parrafo de direccion de la pagina contactame
+
+    cy.get('p').then(($RO)=>{
+    const ColorDeParrafoDireccion = getComputedStyle($RO[0]).getPropertyValue('--light-text-color').trim()//Validando color de parrafo direccion de la pagina contactame 
+    expect(ColorDeParrafoDireccion).to.eq('#666')
+    })
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('strong').eq(1).should('exist').and('be.visible')//Validando telefono de pagina contactame
+
+    cy.contains('Teléfono: +54 11 5555-1234').should('exist').and('be.visible')//Validando telefono de la pagina contactame
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////  
+    cy.get('strong').eq(2).should('exist').and('be.visible')//Validando email de la pagina contactame
+
+    cy.contains('Email: info@rurupets.com').should('exist').and('be.visible')//Validando email de la pagina contactame
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    cy.get('strong').eq(3).should('exist').and('be.visible')//Validando horario de la pagina contactame
+
+    cy.contains('Horario: Lunes a Viernes de 9:00 a 18:00 hs, Sábados de 10:00 a 14:00 hs.').should('exist').and('be.visible')//Validando horario de la pagina contactame
+
+    cy.get('strong').then(($RrO)=>{
+    const ColorDeParrafoHorario = getComputedStyle($RrO[0]).getPropertyValue('--light-text-color').trim()//Validando color de parrafo horario de la pagina contactame 
+    expect(ColorDeParrafoHorario).to.eq('#666')
+    })
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+it('Validando footer:Color de fondo, textos del footer y color del los textos del footer',()=>{ 
+    cy.visit('http://127.0.0.1:5500/contact.html')
+
+    cy.get('footer').then(($F1o)=>{
+    const ColorDeFooter = getComputedStyle($F1o[0]).getPropertyValue('--primary-color').trim()//Validando color de fondo de footer de pagina contactame
+    expect(ColorDeFooter).to.eq('#5C6BC0')
+    })
+
+    cy.get('footer').should('include.text', '© 2025 Rurupets - Peluquería Canina')//Validando texto de footer derechos reservados de pagina contactame
+
+    cy.get('footer').should('contain.text','Dirección: Calle Falsa 123')//Validando texto de footer direccion de pagina contactame
+
+    cy.get('footer').should('contain.text','Teléfono: +54 11 5555-1234')//Validando texto de footer telefono y email de pagina contactame
+
+    cy.get('p').then(($de)=>{
+    const ColorDeDerechos = getComputedStyle($de[0]).getPropertyValue('--white').trim()//Validando color del texto de pagina contactame
+    expect(ColorDeDerechos).to.eq('#ffffff')    
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando scroll de la pagina servicio de peluqueria',()=>{
+    cy.visit('http://127.0.0.1:5500/contact.html')//Validando scroll de la pagina contactame
+    cy.scrollTo('bottom')
+    cy.get('footer').should('be.visible')
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    it('Validando Link Rurupets',()=>{
+    cy.visit('http://127.0.0.1:5500/contact.html')
+    cy.contains('Rurupets').click()
+    cy.url().should('include','index.html')
+})
+})
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
